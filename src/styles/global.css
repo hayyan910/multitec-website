@@ -78,18 +78,6 @@
   padding-inline: 1.5rem;
 }
 
-/* TEMPORARY type comparison (?type=b, see BaseLayout): a quieter scale with
-   smaller display and section headings and bold rather than extra-bold
-   headings. Remove once a variant is chosen. */
-html[data-type='b'] {
-  --text-display: clamp(2.25rem, 1.2rem + 3.4vw, 4rem);
-  --text-section: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
-  --text-section--letter-spacing: -0.02em;
-  --text-lead: clamp(1.25rem, 1rem + 1vw, 1.625rem);
-  --text-lead--line-height: 1.3;
-}
-html[data-type='b'] .text-section { font-weight: 700; }
-
 /* Vertical rhythm: standard section padding, and a tighter step for
    secondary bands (galleries, page navigation). */
 @utility section-y {
