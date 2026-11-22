@@ -35,6 +35,7 @@ const categories = Array.isArray(project?.category)
   : project?.category
     ? [project.category]
     : [];
+import { categoryLabel } from '../../data/project-categories';
 ---
 
 <BaseLayout title={project?.title ?? 'Project'} description={project?.description ?? ''}>
@@ -47,32 +48,32 @@ const categories = Array.isArray(project?.category)
           <div class="py-4">
             <a href="/projects" class="text-sm text-white/60 transition-colors hover:text-white">&larr; All projects</a>
             <span class="mb-6 mt-10 block h-1 w-16 bg-[#E31E24]" aria-hidden="true"></span>
-            <h1 class="font-headline text-[clamp(2.4rem,5vw,4.2rem)] font-extrabold leading-[0.98] tracking-[-0.03em] [text-wrap:balance]">{project.title}</h1>
+            <h1 class="font-headline text-display font-extrabold [text-wrap:balance]">{project.title}</h1>
             <p class="mt-5 max-w-xl text-lg leading-relaxed text-white/70">{project.description}</p>
 
             <dl class="mt-10 grid grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-3 [&>div]:border-t [&>div]:border-white/15 [&>div]:pt-3">
               {project.client && (
                 <div>
-                  <dt class="mb-1 text-xs font-semibold uppercase tracking-wider text-white/55">Client</dt>
+                  <dt class="mb-1 text-label font-medium text-white/55">Client</dt>
                   <dd class="font-medium">{project.client}</dd>
                 </div>
               )}
               {project.year && (
                 <div>
-                  <dt class="mb-1 text-xs font-semibold uppercase tracking-wider text-white/55">Year</dt>
+                  <dt class="mb-1 text-label font-medium text-white/55">Year</dt>
                   <dd class="font-medium">{project.year}</dd>
                 </div>
               )}
               {project.location && (
                 <div>
-                  <dt class="mb-1 text-xs font-semibold uppercase tracking-wider text-white/55">Location</dt>
+                  <dt class="mb-1 text-label font-medium text-white/55">Location</dt>
                   <dd class="font-medium">{project.location}</dd>
                 </div>
               )}
               {categories.length > 0 && (
                 <div>
-                  <dt class="mb-1 text-xs font-semibold uppercase tracking-wider text-white/55">Scope</dt>
-                  <dd class="font-medium">{categories.join(' · ')}</dd>
+                  <dt class="mb-1 text-label font-medium text-white/55">Scope</dt>
+                  <dd class="font-medium">{categories.map(categoryLabel).join(' · ')}</dd>
                 </div>
               )}
             </dl>
@@ -392,7 +393,7 @@ const categories = Array.isArray(project?.category)
   ) : (
     <section class="flex min-h-[70vh] items-center justify-center px-4">
       <div class="text-center">
-        <h1 class="font-display text-4xl font-bold text-[#1a1a1a]">Project Not Found</h1>
+        <h1 class="font-headline text-section font-extrabold text-[#1a1a1a]">Project not found</h1>
         <p class="mt-4 text-[#4a4a4a]"><a href="/projects" class="text-[#E31E24] hover:underline">Back to all projects</a></p>
       </div>
     </section>

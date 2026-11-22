@@ -6,20 +6,23 @@ interface Props {
   tone?: 'light' | 'dark';
   /** Drop the bottom margin (when nothing follows the heading in its section). */
   flush?: boolean;
+  /** Play the one-time "energise" reveal. Reserved for one heading per page
+      (the closing call to action) so it stays a moment, not a pattern. */
+  energize?: boolean;
 }
 
-const { id, title, intro, tone = 'light', flush = false } = Astro.props;
+const { id, title, intro, tone = 'light', flush = false, energize = false } = Astro.props;
 ---
 
-<!-- Big left-aligned headline that "energises" once on reveal: a red trace
-     line draws, then current fills the outlined letters left to right.
-     The right column takes either the `intro` text or an `aside` slot. -->
-<header class:list={['section-heading grid items-end gap-6 lg:grid-cols-[1.5fr_1fr] lg:gap-16', tone, { 'mb-12': !flush }]} data-energize>
+<!-- Left-aligned section headline. With `energize`, it plays once on reveal:
+     a red trace line draws, then current fills the outlined letters left to
+     right. The right column takes either the `intro` text or an `aside` slot. -->
+<header class:list={['section-heading grid items-end gap-6 lg:grid-cols-[1.5fr_1fr] lg:gap-16', tone, { 'mb-12': !flush }]} data-energize={energize ? '' : undefined}>
   <div>
     <span class="energize-trace mb-5 block h-1 w-16 bg-[#E31E24]" aria-hidden="true"></span>
     <h2
       id={id}
-      class="energize-text font-headline text-[clamp(2.3rem,4.8vw,4.4rem)] font-extrabold leading-[0.96] tracking-[-0.03em]"
+      class="energize-text font-headline text-section font-extrabold"
     >
       {title}
     </h2>

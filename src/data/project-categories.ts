@@ -15,10 +15,15 @@ export interface CategoryMeta {
 }
 
 export const CATEGORY_ORDER: CategoryMeta[] = [
-  { value: 'Panel Board Supply & Installation', label: 'Panel Boards', slug: 'panel-boards' },
-  { value: 'Electrical Wiring & Installation', label: 'Electrical Wiring', slug: 'electrical-wiring' },
-  { value: 'Lightning & Surge Protection', label: 'Lightning Protection', slug: 'lightning-protection' },
+  { value: 'Panel Board Supply & Installation', label: 'Panel boards', slug: 'panel-boards' },
+  { value: 'Electrical Wiring & Installation', label: 'Electrical wiring', slug: 'electrical-wiring' },
+  { value: 'Lightning & Surge Protection', label: 'Lightning protection', slug: 'lightning-protection' },
 ];
+
+/** Display label for a raw Sanity category value (the value itself if unmapped). */
+export function categoryLabel(value: string): string {
+  return CATEGORY_ORDER.find((c) => c.value === value)?.label ?? value;
+}
 
 export function slugify(value: string): string {
   return value

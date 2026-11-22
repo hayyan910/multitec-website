@@ -2,6 +2,7 @@
 import Dimension from './Dimension.astro';
 import type { Project } from '../types';
 import { sanityImageUrl } from '../utils/sanityImage';
+import { categoryLabel } from '../data/project-categories';
 
 interface Props {
   project: Project;
@@ -11,11 +12,13 @@ const { project } = Astro.props;
 // Card renders at roughly 350-400px wide in the grid; 700px covers 2x retina
 // without shipping the full-resolution Sanity original.
 const coverImageUrl = project.coverImage ? sanityImageUrl(project.coverImage, 700) : undefined;
+// Raw Sanity values drive filtering; display uses the sentence-case labels.
 const categories = Array.isArray(project.category)
   ? project.category
   : project.category
     ? [project.category]
     : [];
+const categoryLabels = categories.map(categoryLabel);
 
 function formatDate(dateStr: string): string {
   const [year, month] = dateStr.split('-');
@@ -31,7 +34,7 @@ const meta = [project.location, project.completionDate && formatDate(project.com
 <article data-animate data-project-card data-categories={categories.join('|')}>
   <a href={`/projects/${project.slug}`} class="dimension-host group grid gap-4">
     <div class="relative pt-[26px]">
-      <Dimension label={[project.location, categories[0]].filter(Boolean).join(' · ') || project.title} />
+      <Dimension label={[project.location, categoryLabels[0]].filter(Boolean).join(' · ') || project.title} />
       <div class="relative aspect-[3/2] overflow-hidden bg-[#e4e7e9]">
         {coverImageUrl && (
           <img src={coverImageUrl} alt="" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
@@ -45,7 +48,7 @@ const meta = [project.location, project.completionDate && formatDate(project.com
       {project.description && <p class="line-clamp-2 text-sm leading-relaxed">{project.description}</p>}
       {meta && <p class="text-sm text-[#5f6469]">{meta}</p>}
       {categories.length > 0 && (
-        <p class="text-xs font-semibold uppercase tracking-[0.08em] text-[#5f6469]">{categories.join(' · ')}</p>
+        <p class="text-label font-medium text-[#5f6469]">{categoryLabels.join(' · ')}</p>
       )}
     </div>
   </a>

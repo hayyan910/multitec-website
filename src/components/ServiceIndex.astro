@@ -22,7 +22,7 @@ const { services } = Astro.props;
           aria-expanded={i === 0 ? 'true' : 'false'}
           aria-controls={`service-${service.id}-panel`}
         >
-          <span class="service-name font-display text-[clamp(1.3rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.015em] text-[#1a1a1a]">
+          <span class="service-name font-display text-title font-bold text-[#1a1a1a]">
             {service.title}
           </span>
           <span class="row-start-2 text-sm text-[#5f6469] md:row-start-auto">{SERVICE_REFERENCES[service.id]}</span>

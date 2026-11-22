@@ -1,6 +1,7 @@
 ---
 import { sanityImageUrl } from '../utils/sanityImage';
 import type { Project } from '../types';
+import { categoryLabel } from '../data/project-categories';
 
 interface Props {
   /** Up to three projects with cover photos; the first is shown widest. */
@@ -13,7 +14,7 @@ const items = Astro.props.projects
   .map((project, i) => ({
     project,
     image: sanityImageUrl(project.coverImage!, i === 0 ? 1100 : 800, 78),
-    scope: project.category?.[0],
+    scope: project.category?.[0] && categoryLabel(project.category[0]),
   }));
 ---
 
