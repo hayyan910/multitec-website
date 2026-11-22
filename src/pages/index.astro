@@ -50,7 +50,7 @@ const stats = [
     <!-- Text uses the band gutter, so it lines up with the logo. On desktop
          it stays within the left 55%; the photo fills the right 45%. -->
     <div class="band relative z-10 flex min-h-[min(calc(100dvh-4rem),68rem)] flex-col justify-center py-20 md:py-24 lg:py-16">
-    <div class="lg:max-w-[calc(var(--hero-text)-3rem)]">
+    <div class="lg:max-w-[calc(var(--hero-text)-1.5rem)]">
       <p class="mb-8 ml-7 text-sm font-medium text-white/60">
         URA licensed electrical contractor · Since 2003
       </p>
@@ -67,8 +67,8 @@ const stats = [
           </span>
           <span class="hero-tick-dot absolute -left-1 -top-2 h-3.5 w-3.5 rounded-full bg-[#E31E24] shadow-[0_0_12px_rgba(227,30,36,0.7)]"></span>
         </div>
-        <h1 class="font-headline text-display font-extrabold text-white [text-wrap:balance]">
-          Powering the Maldives with Precision&nbsp;&amp; Expertise
+        <h1 class="hero-headline font-headline text-display font-extrabold text-white [text-wrap:balance]">
+          Powering the Maldives with <span class="sm:whitespace-nowrap">Precision &amp; Expertise</span>
         </h1>
       </div>
 
@@ -342,12 +342,18 @@ const stats = [
 
   @media (min-width: 1024px) {
     /* Text column: the left 55% minus the gutter, capped at 45rem so long
-       lines never reach the photo on wide screens. */
+       lines never reach the photo on wide screens (1.5rem gap kept). */
     .home-hero {
       --hero-text: min(45rem, 55vw - var(--spacing-frame));
     }
     .hero-media {
       left: 55%;
+    }
+    /* "Precision & Expertise" stays on one line (about 9.2em wide), so on
+       narrower desktops the headline shrinks just enough to clear the photo:
+       text column minus its right gap and the breaker-tick. */
+    .hero-headline {
+      font-size: min(var(--text-display), calc((var(--hero-text) - 3.125rem) / 9.2));
     }
     .hero-photo {
       left: -14vw;
