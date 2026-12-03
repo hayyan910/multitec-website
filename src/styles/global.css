@@ -22,7 +22,11 @@
   /* Large statistics. */
   --font-figures:  'Tabular', 'Cabinet Grotesk', system-ui, sans-serif;
 
-  /* Brand design tokens */
+  /* Brand design tokens. Red is rationed: it marks an action (buttons, link
+     underlines on hover), where you are (current page, open row), something
+     live (the breaker-tick, process line, readouts) or an error, plus the one
+     bar over the page title and closing call to action. Icons, labels and
+     decoration use ink or grey. */
   --color-brand-red:   #E31E24;
   --color-brand-red-deep: #8f1116; /* foot of the breaker-tick gradient */
   --color-dark:        #1a1a1a;

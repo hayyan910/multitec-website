@@ -38,7 +38,7 @@ const services = await getServices();
             <div>
               <h3 class="font-display text-title font-bold text-heading">{service.title}</h3>
               {SERVICE_REFERENCES[service.id] && (
-                <p class="mt-3 text-sm font-semibold text-brand-red">{SERVICE_REFERENCES[service.id]}</p>
+                <p class="mt-3 text-sm text-muted">{SERVICE_REFERENCES[service.id]}</p>
               )}
             </div>
             <div class="grid content-start gap-4">

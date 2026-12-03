@@ -32,10 +32,10 @@ const navLinks = [
               href={href}
               class={[
                 'text-sm font-medium transition-colors duration-200',
-                'underline-offset-4 decoration-2 decoration-brand-red',
+                'underline-offset-4 decoration-2',
                 pathname === href
-                  ? 'text-white underline'
-                  : 'text-white/70 hover:text-white hover:underline',
+                  ? 'text-white underline decoration-brand-red'
+                  : 'text-white/70 hover:text-white hover:underline decoration-white/40',
               ].join(' ')}
               aria-current={pathname === href ? 'page' : undefined}
             >

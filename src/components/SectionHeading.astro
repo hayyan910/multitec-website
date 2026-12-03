@@ -19,7 +19,7 @@ const { id, title, intro, tone = 'light', flush = false, energize = false } = As
      right. The right column takes either the `intro` text or an `aside` slot. -->
 <header class:list={['section-heading grid items-end gap-6 lg:grid-cols-[1.5fr_1fr] lg:gap-16', tone, { 'mb-12': !flush }]} data-energize={energize ? '' : undefined}>
   <div>
-    <span class="energize-trace mb-5 block h-1 w-16 bg-brand-red" aria-hidden="true"></span>
+    {energize && <span class="energize-trace mb-5 block h-1 w-16 bg-brand-red" aria-hidden="true"></span>}
     <h2
       id={id}
       class="energize-text font-headline text-section font-extrabold"
