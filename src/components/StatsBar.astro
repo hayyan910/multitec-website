@@ -25,13 +25,13 @@ const stats = [
     <dl class="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4" data-stats-bar>
       {stats.map((stat) => (
         <div class="stat relative flex flex-col pt-5">
-          <dt class="order-2 mt-4 font-semibold text-[#1a1a1a]">
+          <dt class="order-2 mt-4 font-semibold text-heading">
             {stat.label}
-            <span class="mt-0.5 block text-sm font-normal text-[#5f6469]">{stat.detail}</span>
+            <span class="mt-0.5 block text-sm font-normal text-muted">{stat.detail}</span>
           </dt>
-          <dd class="order-1 font-figures text-[clamp(3.2rem,6.4vw,6rem)] font-semibold leading-[0.9] tracking-[-0.035em] text-[#1a1a1a] tabular-nums">
+          <dd class="order-1 font-figures text-[clamp(3.2rem,6.4vw,6rem)] font-semibold leading-[0.9] tracking-[-0.035em] text-heading tabular-nums">
             <span class="sr-only">{stat.number}</span>
-            <span aria-hidden="true"><span class="stats-bar-value" data-target-value={stat.value}>{stat.value}</span><sup class="relative top-[0.12em] ml-[0.04em] align-top text-[0.42em] text-[#E31E24]">{stat.suffix}</sup></span>
+            <span aria-hidden="true"><span class="stats-bar-value" data-target-value={stat.value}>{stat.value}</span><sup class="relative top-[0.12em] ml-[0.04em] align-top text-[0.42em] text-brand-red">{stat.suffix}</sup></span>
           </dd>
         </div>
       ))}
@@ -46,7 +46,7 @@ const stats = [
     position: absolute;
     inset: 0 0 auto;
     height: 1px;
-    background: #1a1a1a;
+    background: var(--color-dark);
     transform-origin: left;
     transform: scaleX(var(--rule, 1));
   }

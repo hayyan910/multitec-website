@@ -47,7 +47,7 @@ import { categoryLabel } from '../../data/project-categories';
           <!-- Left: details -->
           <div class="py-4">
             <a href="/projects" class="text-sm text-white/60 transition-colors hover:text-white">&larr; All projects</a>
-            <span class="mb-6 mt-10 block h-1 w-16 bg-[#E31E24]" aria-hidden="true"></span>
+            <span class="mb-6 mt-10 block h-1 w-16 bg-brand-red" aria-hidden="true"></span>
             <h1 class="font-headline text-display font-extrabold [text-wrap:balance]">{project.title}</h1>
             <p class="mt-5 max-w-xl text-lg leading-relaxed text-white/70">{project.description}</p>
 
@@ -95,7 +95,7 @@ import { categoryLabel } from '../../data/project-categories';
 
       <!-- Gallery -->
       {galleryThumbUrls.length > 0 && (
-        <section class="bg-[#f5f6f6] section-y-tight" aria-label="Project gallery">
+        <section class="bg-mist section-y-tight" aria-label="Project gallery">
           <div class="column">
             <div class={`grid gap-4 ${galleryThumbUrls.length === 1 ? 'grid-cols-1 max-w-md mx-auto' : galleryThumbUrls.length === 2 ? 'grid-cols-2' : 'grid-cols-2 lg:grid-cols-3'}`}>
               {galleryThumbUrls.map((img, i) => (
@@ -349,16 +349,16 @@ import { categoryLabel } from '../../data/project-categories';
           {project.body ? (
             <div class="prose prose-base" set:html={project.body} />
           ) : (
-            <p class="py-10 text-[#4a4a4a]/80">Full project details coming soon.</p>
+            <p class="py-10 text-body/80">Full project details coming soon.</p>
           )}
           </div>
         </div>
       </section>
 
       <!-- Navigation -->
-      <nav class="border-t border-[#d3d7da] section-y-tight" aria-label="Project navigation">
+      <nav class="border-t border-line section-y-tight" aria-label="Project navigation">
         <div class="column flex flex-wrap items-center justify-between gap-6">
-          <a href="/projects" class="link-underline text-[#1a1a1a]">&larr; All projects</a>
+          <a href="/projects" class="link-underline text-heading">&larr; All projects</a>
           <a href={`/contact?type=consultation&project=${project.slug}`} class="button-sweep">Discuss a similar project</a>
         </div>
       </nav>
@@ -393,8 +393,8 @@ import { categoryLabel } from '../../data/project-categories';
   ) : (
     <section class="flex min-h-[70vh] items-center justify-center px-4">
       <div class="text-center">
-        <h1 class="font-headline text-section font-extrabold text-[#1a1a1a]">Project not found</h1>
-        <p class="mt-4 text-[#4a4a4a]"><a href="/projects" class="text-[#E31E24] hover:underline">Back to all projects</a></p>
+        <h1 class="font-headline text-section font-extrabold text-heading">Project not found</h1>
+        <p class="mt-4 text-body"><a href="/projects" class="text-brand-red hover:underline">Back to all projects</a></p>
       </div>
     </section>
   )}

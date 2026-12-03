@@ -24,10 +24,16 @@
 
   /* Brand design tokens */
   --color-brand-red:   #E31E24;
+  --color-brand-red-deep: #8f1116; /* foot of the breaker-tick gradient */
   --color-dark:        #1a1a1a;
   --color-surface:     #FAFAFA;
   --color-heading:     #1a1a1a;
   --color-body:        #4a4a4a;
+  --color-muted:       #5f6469; /* secondary text: captions, details, labels */
+  --color-line:        #d3d7da; /* hairlines on light grounds */
+  --color-field:       #8a8f94; /* form field borders (3:1 on white) */
+  --color-mist:        #f5f6f6; /* cool light ground, alternates with white */
+  --color-photo:       #dde0e3; /* behind photos while they load */
   /* Dark surfaces (header, footer, page heroes, dark sections): a deep ink,
      one step darker than the brand near-black, used with a matte grain
      (see .surface-ink). --color-ink-2 is the raised step for placeholders. */
@@ -40,6 +46,7 @@
      7-segment readout, status lamps, measurement lines on ink). Brand red
      stays the colour of actions. */
   --color-signal:      #ff3a40;
+  --color-signal-off:  #3b1416; /* an unlit lamp */
 
   /* Type scale: six roles, each with its own line height and tracking.
      Display (home headline, page titles) > section (section headings) >

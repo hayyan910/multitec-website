@@ -11,9 +11,9 @@ const { services } = Astro.props;
 
 <!-- An index of services: each row is a disclosure button showing the
      service's standard on the right; one row is open at a time. -->
-<ul class="service-index border-t-[1.5px] border-[#1a1a1a]" data-service-index>
+<ul class="service-index border-t-[1.5px] border-dark" data-service-index>
   {services.map((service, i) => (
-    <li class:list={['service-row border-b border-[#d3d7da]', { 'is-open': i === 0 }]}>
+    <li class:list={['service-row border-b border-line', { 'is-open': i === 0 }]}>
       <h3>
         <button
           type="button"
@@ -22,11 +22,11 @@ const { services } = Astro.props;
           aria-expanded={i === 0 ? 'true' : 'false'}
           aria-controls={`service-${service.id}-panel`}
         >
-          <span class="service-name font-display text-title font-bold text-[#1a1a1a]">
+          <span class="service-name font-display text-title font-bold text-heading">
             {service.title}
           </span>
-          <span class="row-start-2 text-sm text-[#5f6469] md:row-start-auto">{SERVICE_REFERENCES[service.id]}</span>
-          <span class="service-arrow row-span-2 grid h-10 w-10 place-items-center rounded-full border border-[#d3d7da] text-[#1a1a1a] md:row-span-1" aria-hidden="true">
+          <span class="row-start-2 text-sm text-muted md:row-start-auto">{SERVICE_REFERENCES[service.id]}</span>
+          <span class="service-arrow row-span-2 grid h-10 w-10 place-items-center rounded-full border border-line text-heading md:row-span-1" aria-hidden="true">
             <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg>
           </span>
         </button>
@@ -35,7 +35,7 @@ const { services } = Astro.props;
         <div>
           <p class="max-w-2xl pb-6 pl-6 md:pl-8">
             {service.shortDescription}
-            <a href={`/services#${service.id}`} class="link-underline ml-1 text-[#1a1a1a]">
+            <a href={`/services#${service.id}`} class="link-underline ml-1 text-heading">
               Learn more<span class="sr-only"> about {service.title}</span>
             </a>
           </p>
@@ -54,12 +54,12 @@ const { services } = Astro.props;
     top: 50%;
     width: 1.1rem;
     height: 3px;
-    background: #e31e24;
+    background: var(--color-brand-red);
     transform: scaleX(0);
     transform-origin: left;
   }
   .service-arrow { transition: background-color 0.3s, border-color 0.3s, color 0.3s; }
-  .service-toggle:hover .service-arrow { border-color: #1a1a1a; }
+  .service-toggle:hover .service-arrow { border-color: var(--color-dark); }
 
   /* Collapsed panels are hidden from everyone (visibility), not just clipped. */
   .service-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; }
@@ -70,8 +70,8 @@ const { services } = Astro.props;
   .service-toggle:hover::before { transform: scaleX(1); }
   .is-open .service-name,
   .service-toggle:hover .service-name { transform: translateX(1.6rem); }
-  .is-open .service-name { color: #e31e24; }
-  .is-open .service-arrow { border-color: #e31e24; background: #e31e24; color: #fff; transform: rotate(90deg); }
+  .is-open .service-name { color: var(--color-brand-red); }
+  .is-open .service-arrow { border-color: var(--color-brand-red); background: var(--color-brand-red); color: #fff; transform: rotate(90deg); }
 
   @media (prefers-reduced-motion: no-preference) {
     .service-toggle::before,

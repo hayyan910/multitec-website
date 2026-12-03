@@ -57,7 +57,7 @@ const stats = [
 
       <!-- Headline with breaker-tick -->
       <div class="flex items-start gap-5">
-        <div class="relative mt-[0.14em] h-[1.55em] w-1.5 shrink-0 rounded-full bg-gradient-to-b from-[#E31E24] to-[#8f1116] text-display">
+        <div class="relative mt-[0.14em] h-[1.55em] w-1.5 shrink-0 rounded-full bg-gradient-to-b from-brand-red to-brand-red-deep text-display">
           <!-- Single-line-diagram feed: a trace runs in from the screen edge
                and terminates at the breaker-tick, filling the wide-screen gutter. -->
           <span class="hero-trace" aria-hidden="true">
@@ -65,7 +65,7 @@ const stats = [
             <span class="hero-trace-node hero-trace-node--near"></span>
             <span class="hero-trace-node hero-trace-node--far"></span>
           </span>
-          <span class="hero-tick-dot absolute -left-1 -top-2 h-3.5 w-3.5 rounded-full bg-[#E31E24] shadow-[0_0_12px_rgba(227,30,36,0.7)]"></span>
+          <span class="hero-tick-dot absolute -left-1 -top-2 h-3.5 w-3.5 rounded-full bg-brand-red shadow-[0_0_12px_rgba(227,30,36,0.7)]"></span>
         </div>
         <h1 class="hero-headline font-headline text-display font-extrabold text-white [text-wrap:balance]">
           Powering the Maldives with <span class="sm:whitespace-nowrap">Precision &amp; Expertise</span>
@@ -128,9 +128,11 @@ const stats = [
         gsap.registerPlugin(ScrollTrigger);
 
         // Lamp colour comes from the --color-signal token (lit red).
-        const signal = getComputedStyle(document.documentElement).getPropertyValue('--color-signal').trim() || '#ff3a40';
+        const tokens = getComputedStyle(document.documentElement);
+        const signal = tokens.getPropertyValue('--color-signal').trim() || '#ff3a40';
+        const signalOff = tokens.getPropertyValue('--color-signal-off').trim() || '#3b1416';
         const LED_ON = { backgroundColor: signal, boxShadow: `0 0 8px 2px color-mix(in srgb, ${signal} 75%, transparent)` };
-        const LED_OFF = { backgroundColor: '#3b1416', boxShadow: 'none' };
+        const LED_OFF = { backgroundColor: signalOff, boxShadow: 'none' };
 
         type DisplayState = number | 'test' | 'blank';
 
@@ -218,7 +220,7 @@ const stats = [
 
     <!-- Photo: the right 45% of the hero, bleeding to the screen edge. -->
     <div class="hero-media absolute inset-y-0 right-0 hidden lg:block">
-      <div class="hero-photo absolute inset-0 bg-[#111]">
+      <div class="hero-photo absolute inset-0 bg-ink">
         <Image
           src={heroBg}
           alt="Multitec Maldives electrical engineering work"
@@ -233,7 +235,7 @@ const stats = [
 
       <!-- Credential badge — compact, anchored to the bottom of the photo -->
       <div class="absolute bottom-10 left-6 flex w-fit items-center gap-3 rounded-xl border border-white/10 bg-[#0f0f0f]/85 p-3.5 backdrop-blur">
-        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E31E24]">
+        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-red">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 13l4 4l10 -10" />
           </svg>
@@ -260,16 +262,16 @@ const stats = [
   </section>
 
   <!-- ── SECTION 2: STATEMENT ── -->
-  <section id="statement" class="bg-[#f5f6f6] section-y" aria-label="About Multitec">
+  <section id="statement" class="bg-mist section-y" aria-label="About Multitec">
     <div class="column">
-      <p class="max-w-5xl font-display text-lead font-bold text-[#1a1a1a] [text-wrap:pretty]">
+      <p class="max-w-5xl font-display text-lead font-bold text-heading [text-wrap:pretty]">
         Since 2003 we've wired towers, resorts and public buildings across the Maldives.{' '}
-        <span class="text-[#5f6469]">One team takes every job from first drawing to final handover, so nothing falls between contractors.</span>
+        <span class="text-muted">One team takes every job from first drawing to final handover, so nothing falls between contractors.</span>
       </p>
       <ul class="mt-12 grid grid-cols-2 gap-x-8 gap-y-6 lg:grid-cols-4">
         {facts.map((fact) => (
-          <li class="border-t border-[#d3d7da] pt-3 text-sm">
-            <span class="block font-semibold text-[#1a1a1a]">{fact.title}</span>{fact.detail}
+          <li class="border-t border-line pt-3 text-sm">
+            <span class="block font-semibold text-heading">{fact.title}</span>{fact.detail}
           </li>
         ))}
       </ul>
@@ -285,7 +287,7 @@ const stats = [
         intro="From the main switchboard to the last camera, we design, install and maintain it, and we answer for all of it."
       />
       <ServiceIndex services={services} />
-      <a href="/services" class="link-underline mt-10 text-[#1a1a1a]">
+      <a href="/services" class="link-underline mt-10 text-heading">
         All services in detail
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg>
       </a>
@@ -376,7 +378,7 @@ const stats = [
       top: -2px;
       width: var(--spacing-frame);
       height: 2px;
-      background: linear-gradient(to right, rgb(227 30 36 / 0.3), rgb(227 30 36 / 0.9));
+      background: linear-gradient(to right, color-mix(in srgb, var(--color-brand-red) 30%, transparent), color-mix(in srgb, var(--color-brand-red) 90%, transparent));
     }
   }
 
@@ -385,7 +387,7 @@ const stats = [
     top: 50%;
     width: 9px;
     height: 9px;
-    border: 1.5px solid #e31e24;
+    border: 1.5px solid var(--color-brand-red);
     border-radius: 9999px;
     background: var(--color-ink);
     transform: translate(50%, -50%);
@@ -428,7 +430,7 @@ const stats = [
   @keyframes hero-tick-flare {
     35% {
       transform: scale(1.3);
-      box-shadow: 0 0 26px 6px rgb(227 30 36 / 0.95);
+      box-shadow: 0 0 26px 6px color-mix(in srgb, var(--color-brand-red) 95%, transparent);
     }
   }
 
@@ -440,7 +442,7 @@ const stats = [
     box-shadow: 0 0 8px 2px color-mix(in srgb, var(--color-signal) 75%, transparent);
   }
   [data-armed] .stat-led {
-    background: #3b1416;
+    background: var(--color-signal-off);
     box-shadow: none;
     animation: stats-lamp-failsafe 0s 4s forwards;
   }

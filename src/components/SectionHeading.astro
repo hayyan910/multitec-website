@@ -19,7 +19,7 @@ const { id, title, intro, tone = 'light', flush = false, energize = false } = As
      right. The right column takes either the `intro` text or an `aside` slot. -->
 <header class:list={['section-heading grid items-end gap-6 lg:grid-cols-[1.5fr_1fr] lg:gap-16', tone, { 'mb-12': !flush }]} data-energize={energize ? '' : undefined}>
   <div>
-    <span class="energize-trace mb-5 block h-1 w-16 bg-[#E31E24]" aria-hidden="true"></span>
+    <span class="energize-trace mb-5 block h-1 w-16 bg-brand-red" aria-hidden="true"></span>
     <h2
       id={id}
       class="energize-text font-headline text-section font-extrabold"
@@ -38,14 +38,14 @@ const { id, title, intro, tone = 'light', flush = false, energize = false } = As
     initial-value: 100%;
   }
 
-  .section-heading.light { --heading-ink: #1a1a1a; color: #4a4a4a; }
+  .section-heading.light { --heading-ink: var(--color-dark); color: var(--color-body); }
   .section-heading.dark { --heading-ink: #ffffff; color: rgb(255 255 255 / 0.68); }
   .energize-text { color: var(--heading-ink); text-wrap: balance; }
 
   /* Armed (set by script before the heading is seen): outline only. */
   .is-armed .energize-text {
     color: transparent;
-    -webkit-text-stroke: 1.2px rgb(227 30 36 / 0.8);
+    -webkit-text-stroke: 1.2px color-mix(in srgb, var(--color-brand-red) 80%, transparent);
     background: linear-gradient(var(--heading-ink), var(--heading-ink)) no-repeat 0 0 / var(--energize-fill) 100%;
     -webkit-background-clip: text;
     background-clip: text;
